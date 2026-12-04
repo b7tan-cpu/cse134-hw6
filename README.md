@@ -7,7 +7,7 @@ An Eleventy portfolio migrated from HW5, with shared layouts, a generated projec
 - Repository: https://github.com/b7tan-cpu/cse134-hw6
 - Homepage: https://b7tan-cpu.github.io/cse134-hw6/
 - Collection: https://b7tan-cpu.github.io/cse134-hw6/projects/
-- Component: https://b7tan-cpu.github.io/cse134-hw6/projects/accessible-portfolio/#source-activity
+- Component: https://b7tan-cpu.github.io/cse134-hw6/projects/accessible-portfolio/
 
 ## Build and preview
 

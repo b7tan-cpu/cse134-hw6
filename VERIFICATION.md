@@ -32,3 +32,9 @@ Screenshots record a moment in time. Commit count and messages can change. Autom
 - Fresh checkout at `/tmp/cse134-hw6-fresh-check`: cloned the public repository, ran `npm ci --ignore-scripts`, `npm run build`, and `node --test tests/build.test.cjs`; all passed. The Pages workflow separately ran ordinary `npm ci` and the same build/check on Ubuntu.
 
 The browser tests write disposable screenshots into ignored `test-results/`. Published documentation screenshots under `docs/` show the equivalent local live-API checks and the preserved AI response. No synthetic test string appears in the production content.
+
+## Submission URL compatibility correction
+
+The first Gradescope report said that the component URL ending in `#source-activity` did not load, with response `None`. A browser check reproduced a null navigation response when visiting the already-open page with that fragment: this is same-document navigation, without a new HTTP document response. The grader implementation is not available, so this explains a likely compatibility issue rather than proving its internal cause.
+
+`links.txt` line 4 and the README now use the canonical component page URL without a fragment: https://b7tan-cpu.github.io/cse134-hw6/projects/accessible-portfolio/ . A fresh navigation returned HTTP 200, the page contained one `repo-activity` element, and the real API loaded two commits. The component remains in its original labeled section. Re-upload the corrected `links.txt` for a new grading run; the previous submission retains its original file. This change does not establish that other automatic deductions are resolved.
