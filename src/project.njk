@@ -1,0 +1,28 @@
+---
+layout: layout.njk
+section: projects
+bodyClass: page-detail
+root: ../../
+pagination:
+  data: projects
+  size: 1
+  alias: project
+permalink: "projects/{{ project.slug }}/index.html"
+eleventyComputed:
+  title: "{{ project.title }}"
+  description: "{{ project.summary }}"
+  widget: "{{ project.widget or '' }}"
+---
+<a href="../">All projects</a>
+<p class="eyebrow">{{ project.status }}</p><h1>{{ project.title }}</h1><p class="lead">{{ project.summary }}</p>
+<figure><img src="../../assets/{{ project.image }}" width="640" height="360" alt="{{ project.alt }}"><figcaption>{% if project.widget %}Portfolio avatar; implementation details below.{% else %}Original concept wireframe, not an application screenshot.{% endif %}</figcaption></figure>
+<section><h2>The problem</h2><p>{{ project.problem }}</p><h2>The approach</h2><p>{{ project.approach }}</p></section>
+<section><h2>{% if project.widget %}Implementation{% else %}Development plan{% endif %}</h2><ol>{% for step in project.steps %}<li>{{ step }}</li>{% endfor %}</ol><dl><dt>Tools</dt><dd>{{ project.tools }}</dd><dt>My role</dt><dd>{{ project.role }}</dd><dt>Learning goal</dt><dd>{{ project.learning }}</dd></dl>{% if not project.widget %}<p>This is a proposal. A repository and working demo are not available yet.</p>{% endif %}</section>
+{% if project.widget %}
+<section id="source-activity" aria-labelledby="activity-heading"><p class="eyebrow">Explore the implementation</p><h2 id="activity-heading">Recent source activity</h2>
+<p>Reviewing how this portfolio evolved? Fetch the latest three commits from the public HW5 foundation repository, then open a commit to inspect the code changes. These are HW5 commits, not the current HW6 build.</p>
+<button type="button" data-activity-compact aria-controls="portfolio-activity" aria-pressed="false" hidden>Use compact view</button>
+<repo-activity id="portfolio-activity"><p>Live source activity requires JavaScript and a network connection. <a href="https://github.com/b7tan-cpu/cse134-hw5/commits">Browse the foundation’s commit history on GitHub</a>.</p></repo-activity>
+<noscript><p>The project explanation and all navigation work without JavaScript. Use the GitHub link above to inspect source history.</p></noscript>
+</section>{% endif %}
+<p class="back-link"><a href="../">Return to all projects</a></p>

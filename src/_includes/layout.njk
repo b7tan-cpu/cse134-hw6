@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{{ description or site.description }}">
+<title>{{ title }} | {{ site.name }}</title>
+<link rel="icon" href="{{ root }}assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{ root }}styles.css">
+<script src="{{ root }}scripts/theme.js" defer></script>
+{% if widget %}<script src="{{ root }}scripts/repo-activity.js" defer></script><script src="{{ root }}scripts/activity-controls.js" defer></script>{% endif %}
+</head>
+<body class="{{ bodyClass }}">
+<header>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<p><a href="{{ root }}">{{ site.name }}</a><span>Computer Science · Accessible interfaces</span></p>
+<button class="theme-toggle" type="button" data-theme-toggle hidden>Switch to dark theme</button>
+<nav aria-label="Main navigation"><ul>
+{% for label, href, key in [["Home", "", "home"], ["About", "about/", "about"], ["Projects", "projects/", "projects"], ["Contact", "contact/", "contact"]] %}
+<li><a href="{{ root }}{{ href }}"{% if section == key %} aria-current="page"{% endif %}>{{ label }}</a></li>
+{% endfor %}
+</ul></nav>
+</header>
+<main id="main-content">{{ content | safe }}</main>
+<footer><p><small>© 2026 Binteng Tan. Built with care for the web.</small></p><p><a href="{{ root }}projects/">Browse projects</a> · <a href="mailto:tbinteng@gmail.com">Email Binteng</a></p></footer>
+</body>
+</html>

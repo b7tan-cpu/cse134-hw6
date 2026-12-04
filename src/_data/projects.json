@@ -1,0 +1,57 @@
+[
+  {
+    "slug": "study-compass",
+    "title": "Study Compass",
+    "status": "Concept",
+    "summary": "A weekly view of coursework that brings scattered assignments into one place.",
+    "image": "study-compass.svg",
+    "alt": "Study Compass concept wireframe with tasks and upcoming deadlines",
+    "problem": "Students often track deadlines across several course pages and notes. Switching between sources makes it easy to overlook a task.",
+    "approach": "A proposed planner would group upcoming assignments by course and due date, with a short weekly view instead of a crowded calendar.",
+    "steps": [
+      "Build a semantic task list and labeled form for course, deadline, and estimated effort.",
+      "Validate dates and store tasks locally, with an explicit clear-data control.",
+      "Test the weekly list on phones and with a keyboard."
+    ],
+    "tools": "HTML, CSS, JavaScript, localStorage (planned)",
+    "role": "Information architecture, interface implementation, and accessibility checks (planned).",
+    "learning": "Practice form validation and persistent structured data without a backend."
+  },
+  {
+    "slug": "resource-finder",
+    "title": "Campus Resource Finder",
+    "status": "Concept",
+    "summary": "A focused directory for finding study spaces, tutoring, and academic support.",
+    "image": "resource-finder.svg",
+    "alt": "Campus Resource Finder concept wireframe with search and resource cards",
+    "problem": "Helpful campus information is scattered across separate websites, making it difficult to compare options quickly.",
+    "approach": "A proposed directory would organize verified official links by category, with accessibility notes and a clear source for each resource.",
+    "steps": [
+      "Collect a small set of official resources and record when each link was checked.",
+      "Create semantic resource cards that work without JavaScript.",
+      "Enhance the static directory with search, filters, and a clear empty state."
+    ],
+    "tools": "HTML, CSS, JavaScript, JSON (planned)",
+    "role": "Content organization, implementation, and source verification (planned).",
+    "learning": "Practice data-driven interfaces and keyboard-accessible filtering."
+  },
+  {
+    "slug": "accessible-portfolio",
+    "title": "Accessible Portfolio",
+    "status": "Built \u00b7 Coursework",
+    "summary": "This portfolio: shared layouts, generated project pages, and progressively enhanced live source activity.",
+    "image": "profile.svg",
+    "alt": "Illustrated profile avatar",
+    "problem": "Separate HTML pages repeated navigation and footer markup. Adding a project meant updating several places, which could leave links and titles inconsistent.",
+    "approach": "An Eleventy build now reads one project dataset and generates the index and detail pages. Shared navigation, footer, and CSS keep the site consistent. Browser scripts add theme switching and live GitHub activity while the main content stays available without JavaScript.",
+    "steps": [
+      "Migrate the existing homepage, About, project plans, and Contact into one generator.",
+      "Use one JSON collection for summaries and full project pages.",
+      "Check generated links and test the live component under success, failure, and retry."
+    ],
+    "tools": "Eleventy, Nunjucks, HTML, CSS, JavaScript, GitHub REST API",
+    "role": "Site structure, shared templates, component integration, and documentation.",
+    "learning": "Separate build-time content from browser interactions and network-dependent features.",
+    "widget": true
+  }
+]

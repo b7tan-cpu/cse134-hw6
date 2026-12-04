@@ -1,0 +1,17 @@
+---
+layout: layout.njk
+title: Home
+section: home
+bodyClass: page-index
+root: ./
+---
+<p class="eyebrow">A student portfolio / Binteng Tan</p>
+<h1>Useful software.<br>Thoughtful interfaces.</h1>
+<section class="intro" aria-labelledby="intro"><h2 id="intro">Hi, I’m Binteng.</h2>
+<figure><img src="assets/profile.svg" alt="Illustrated profile avatar" width="160" height="160"><figcaption>Computer Science student</figcaption></figure>
+<p>I explore how clear structure and accessible design make everyday information easier to use. Here you can browse my web coursework and plans for student productivity tools.</p>
+<p><a href="projects/">Explore my projects</a> · <a href="about/">Get to know me</a></p></section>
+<section class="featured" aria-labelledby="featured"><h2 id="featured">Selected work &amp; ideas</h2>
+<portfolio-note><p>Two projects are original concepts; the portfolio is implemented coursework. Each page explains its scope and next steps.</p></portfolio-note>
+{% for project in projects %}<article><p class="eyebrow">{{ project.status }}</p><h3>{{ project.title }}</h3><img src="assets/{{ project.image }}" width="320" height="180" alt="{{ project.alt }}"><p>{{ project.summary }}</p><a href="projects/{{ project.slug }}/">Explore {{ project.title }}</a></article>{% endfor %}
+</section>

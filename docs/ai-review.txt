@@ -1,0 +1,22 @@
+Prompt
+Review this code from my portfolio for maintainability. Suppose another developer needs to change or extend it next month. Identify one thing that already makes it easy to maintain and suggest one specific improvement. Explain the benefit, one tradeoff, and how I could verify that the behavior still works. Base your review on the code I shared, and tell me if you need more context.
+
+Excerpt: src/_includes/layout.njk
+<nav aria-label="Main navigation"><ul>
+{% for label, href, key in [["Home", "", "home"], ["About", "about/", "about"], ["Projects", "projects/", "projects"], ["Contact", "contact/", "contact"]] %}
+<li><a href="{{ root }}{{ href }}"{% if section == key %} aria-current="page"{% endif %}>{{ label }}</a></li>
+{% endfor %}
+</ul></nav>
+
+Codex response
+What already helps: The navigation is defined once in a shared layout and rendered with a loop. Labels, routes, and current-page state are kept together, so a developer can update all generated pages in one place. The root prefix also lets this snippet work at different page depths.
+
+Specific improvement: Move the inline array into src/_data/navigation.json as objects with label, href, and key fields, then loop over navigation. This would make route edits easier to read and leave room for metadata such as a short label without growing positional tuples.
+
+Benefit: A maintainer can edit navigation data without changing layout markup. Named fields make the intent of each value clearer.
+
+Tradeoff: Four fixed links may not justify another file. The change also introduces a data contract; missing keys or duplicate routes need checking.
+
+Verification: Build the site and check the homepage, a top-level page, and a project detail page. Confirm that all four links resolve, that the expected section has aria-current="page", and that keyboard focus remains visible. Repeat under a repository subpath to check the root prefix.
+
+Context limit: This review is based only on the shared navigation excerpt. I would need the page front matter and generator configuration to verify how root and section are supplied.

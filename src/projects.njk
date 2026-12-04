@@ -1,0 +1,11 @@
+---
+layout: layout.njk
+title: Projects
+section: projects
+bodyClass: page-projects
+root: ../
+permalink: projects/index.html
+---
+<h1>Projects &amp; ideas.</h1>
+<p>Explore implemented coursework and future tools for student life. Concept wireframes illustrate plans, not completed applications.</p>
+{% for project in projects %}<article><p class="eyebrow">{{ project.status }}</p><h2><a href="{{ project.slug }}/">{{ project.title }}</a></h2><img src="../assets/{{ project.image }}" width="320" height="180" alt="{{ project.alt }}"><p>{{ project.summary }}</p><a href="{{ project.slug }}/">Read the approach</a></article>{% endfor %}
