@@ -48,7 +48,8 @@ test('component safely renders, recovers, persists preferences and works without
  assert.notEqual(await widget.evaluate(el=>getComputedStyle(el.shadowRoot.querySelector('.panel')).backgroundColor),dark);
  await page.setViewportSize({width:375,height:812});
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
- await page.screenshot({path:'docs/component-mobile.png',fullPage:true});
+ require('node:fs').mkdirSync('test-results',{recursive:true});
+ await page.screenshot({path:'test-results/component-mobile.png',fullPage:true});
  const noJS=await browser.newContext({javaScriptEnabled:false}); const staticPage=await noJS.newPage();
  await staticPage.goto(url); assert(await staticPage.getByRole('heading',{name:'Accessible Portfolio',exact:true}).isVisible());
  assert(await staticPage.getByRole('link',{name:'Browse the foundation’s commit history on GitHub'}).isVisible());

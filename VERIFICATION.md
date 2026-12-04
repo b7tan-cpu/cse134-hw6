@@ -24,4 +24,11 @@ Screenshots record a moment in time. Commit count and messages can change. Autom
 
 ## Deployment verification
 
-Public deployment and fresh-checkout verification are recorded here after publication.
+- GitHub Pages deployment succeeded: https://github.com/b7tan-cpu/cse134-hw6/actions/runs/47236999867
+- Public homepage returned HTTP 200 without authentication.
+- Every deployed file (seven HTML pages, four SVG assets, three scripts, and CSS) matched the local build byte for byte, including nested project URLs under `/cse134-hw6/`.
+- `TEST_BASE_URL=https://b7tan-cpu.github.io/cse134-hw6/ npm test` passed both suites. The deployed browser checks covered keyboard activation, persisted mode, HTTP/network/data errors, retry, themes, mobile overflow, blocked storage, and navigation through all detail pages with JavaScript disabled.
+- Real API success, request blocking after load, and retry after unblocking were also checked on the deployed component without response fixtures. Two commits were displayed on success; stale commits stayed visible during the blocked request; retry loaded the two live commits without a reload.
+- Fresh checkout at `/tmp/cse134-hw6-fresh-check`: cloned the public repository, ran `npm ci --ignore-scripts`, `npm run build`, and `node --test tests/build.test.cjs`; all passed. The Pages workflow separately ran ordinary `npm ci` and the same build/check on Ubuntu.
+
+The browser tests write disposable screenshots into ignored `test-results/`. Published documentation screenshots under `docs/` show the equivalent local live-API checks and the preserved AI response. No synthetic test string appears in the production content.

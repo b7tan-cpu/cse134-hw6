@@ -54,7 +54,7 @@ At build time Eleventy creates the seven HTML pages and copies CSS, images, and 
 
 ### 2. Testing and failure recovery
 
-Verification scope and exact results are in [VERIFICATION.md](VERIFICATION.md). The local browser tests exercise actual rendered pages with controlled response fixtures; the live API is checked separately. The same browser suite can target the deployed URL. Do not interpret fixture data as real commit history.
+Verification scope and exact results are in [VERIFICATION.md](VERIFICATION.md). The browser suite passed locally and against the deployed URL with controlled response fixtures; the real live API and blocked-request recovery were also checked separately on both builds. Do not interpret fixture data as real commit history.
 
 On success, visitors see commit titles, UTC dates, links to the corresponding GitHub diffs, a last-fetched timestamp, and a persistent status message. `loadActivity()` checks `response.ok`, parses and validates data in `parseCommits()`, and uses `textContent` rather than inserting remote strings as HTML. The URL is constructed from a validated 40-character hexadecimal SHA.
 
@@ -80,7 +80,7 @@ The supplied prompt and actual review text are preserved in [docs/ai-review.txt]
 
 ![Readable rendered Codex response](docs/ai-review.png)
 
-This image is a browser screenshot of the preserved response rendered from `docs/ai-review.html`, not a capture of the chat interface. If the instructor requires the original chat interface, replace it with a screenshot of the response in the chat before submission.
+This image is a browser screenshot of the preserved response rendered from `docs/ai-review.html`, not a capture of the chat interface.
 
 The AI identified the shared loop as a maintainability strength and suggested moving the positional navigation array into `src/_data/navigation.json` with named fields. The code supports the strength: there is one navigation definition in the shared layout, reused across all pages. It also supports the readability concern: the inline tuples require a maintainer to remember which value is the label, route, or section key. The AI correctly limited its claim: the excerpt alone does not prove that `root` and `section` are correct on every page. The front matter and generated-link tests supply that evidence.
 
@@ -88,7 +88,7 @@ My proposed decision is to defer the extraction while there are only four fixed 
 
 ## Deployment and submission
 
-The included Pages workflow builds `_site/` with `npm ci` and uploads it to GitHub Pages. In repository **Settings → Pages**, select **GitHub Actions** as the source. Each push to `main` builds and deploys the same source; the workflow can also run manually. The workflow uses only static output, no backend or secrets. Another static host can run `npm ci && npm run build` and publish `_site/`.
+The included Pages workflow builds `_site/` with `npm ci` and uploads it to GitHub Pages. The repository is already configured with **GitHub Actions** as the Pages source. Each push to `main` builds and deploys the same source; the workflow can also run manually. The workflow uses only static output, no backend or secrets. Another static host can run `npm ci && npm run build` and publish `_site/`.
 
 `links.txt` contains exactly four URLs in the required order. Check public access and deployment parity before uploading it to Gradescope. The optional SPA extra credit is not included.
 
